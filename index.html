@@ -8,6 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  /* Mobile Responsive Fix */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  button {
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+  }
+}
+  
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
