@@ -121,8 +121,9 @@
             SR
           </div>
           <div class="leading-tight">
-            <div class="text-[11px] font-bold tracking-wide">SANJAY KUMAR RATRE</div>
-            <div class="text-[9px] text-sky-200">Roll: CG202610042</div>
+            <div class="text-[11px] font-bold tracking-wide"><span id="studentNameDisplay">Candidate</span>
+            </div>
+            <div class="text-[9px] text-sky-200">Roll: CG202710042</div>
           </div>
         </div>
 
@@ -873,6 +874,14 @@
 
     // Boot
     window.addEventListener('DOMContentLoaded', initExam);
+  </script>
+  <script>
+  window.addEventListener('DOMContentLoaded', function() {
+    let sName = prompt("Apna poora naam likhein (Enter Your Name):");
+    if (sName && sName.trim() !== "") {
+      document.getElementById('studentNameDisplay').textContent = sName.trim();
+    }
+  });
   </script>
 </body>
 </html>
