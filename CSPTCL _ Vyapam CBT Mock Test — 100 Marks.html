@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSPTCL / Vyapam CBT Mock Test — 100 Marks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #f3f4f6;
+      user-select: none;
+    }
+    /* Authentic TCS iON Palette Shapes */
+    .tcs-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 36px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .tcs-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .tcs-btn.current-q {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .status-not-visited {
+      background-color: #e5e7eb;
+      color: #374151;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+    }
+    .status-not-answered {
+      background-color: #dc2626;
+      color: #ffffff;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 72%, 82% 100%, 18% 100%, 0% 72%);
+      border-radius: 2px;
+    }
+    .status-answered {
+      background-color: #16a34a;
+      color: #ffffff;
+      clip-path: polygon(18% 0%, 82% 0%, 100% 28%, 100% 100%, 0% 100%, 0% 28%);
+      border-radius: 2px;
+    }
+    .status-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .status-answered-marked {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-radius: 9999px;
+    }
+    .status-answered-marked::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 11px;
+      height: 11px;
+      background-color: #22c55e;
+      border: 1.5px solid #ffffff;
+      border-radius: 9999px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-800">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-[#0b5394] text-white shadow-md z-30 flex-shrink-0">
+    <div class="flex items-center justify-between px-3 sm:px-5 py-2.5 gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="bg-white/15 border border-white/25 rounded-md px-2 py-1 text-xs font-bold tracking-wide hidden sm:block">
+          TCS iON
+        </div>
+        <h1 class="text-sm sm:text-base md:text-lg font-bold truncate">
+          CSPTCL / Vyapam CBT Mock Test — 100 Marks
+        </h1>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+        <!-- Timer -->
+        <div class="bg-[#073763] border border-sky-400/40 rounded-md px-2.5 py-1 flex items-center gap-1.5 shadow-inner">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span class="text-[11px] sm:text-xs text-sky-200 hidden md:inline">Time Left:</span>
+          <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-amber-300 tracking-wider">120:00</span>
+        </div>
+
+        <!-- Candidate Badge -->
+        <div class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/20 rounded-md px-2.5 py-1">
+          <div class="w-6 h-6 rounded-full bg-amber-400 text-[#073763] font-bold text-xs flex items-center justify-center">
+            SR
+          </div>
+          <div class="leading-tight">
+            <div class="text-[11px] font-bold tracking-wide">SANJAY KUMAR RATRE</div>
+            <div class="text-[9px] text-sky-200">Roll: CG202610042</div>
+          </div>
+        </div>
+
+        <!-- Mobile Palette Toggle -->
+        <button id="toggle-palette-btn" class="lg:hidden bg-white/15 hover:bg-white/25 border border-white/30 rounded-md p-1.5 text-white" title="Toggle Question Palette">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Tabs Bar -->
+    <div id="section-tabs" class="bg-[#e8f1f8] border-b border-slate-300 px-2 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <!-- Populated dynamically -->
+    </div>
+  </header>
+
+  <!-- ==================== MAIN EXAM VIEW ==================== -->
+  <div id="exam-container" class="flex-1 flex overflow-hidden relative">
+
+    <!-- Left: Question Panel -->
+    <main class="flex-1 flex flex-col bg-white overflow-hidden">
+      <!-- Question Header Info -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-sm sm:text-base font-bold text-[#0b5394]" id="q-number-label">Question No. 1</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold" id="q-section-badge">छत्तीसगढ़ का सामान्य ज्ञान</span>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-medium">
+          <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Correct: +1</span>
+          <span class="text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded">Incorrect: -0.25</span>
+        </div>
+      </div>
+
+      <!-- Question Body Scrollable -->
+      <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5">
+        <div class="max-w-4xl">
+          <div id="q-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6 whitespace-pre-line">
+            Loading question...
+          </div>
+
+          <div id="options-container" class="space-y-3">
+            <!-- Options rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons Bar -->
+      <div class="bg-slate-100 border-t border-slate-300 px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-mark-review" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-purple-700 hover:bg-purple-800 text-white shadow-sm transition">
+            Mark for Review &amp; Next
+          </button>
+          <button id="btn-clear" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 shadow-sm transition">
+            Clear Response
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-prev" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded bg-slate-200 hover:bg-slate-300 text-slate-800 transition">
+            &laquo; Previous
+          </button>
+          <button id="btn-save-next" class="px-4 sm:px-5 py-2 text-xs sm:text-sm font-semibold rounded bg-[#0b5394] hover:bg-[#073763] text-white shadow-sm transition">
+            Save &amp; Next
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: Question Palette Sidebar -->
+    <aside id="palette-sidebar" class="w-72 sm:w-80 bg-[#e8f1f8] border-l border-slate-300 flex flex-col flex-shrink-0 transition-transform duration-200 absolute lg:static inset-y-0 right-0 z-20 translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
+      <!-- Legend -->
+      <div class="p-3 bg-white border-b border-slate-300">
+        <div class="grid grid-cols-2 gap-y-2.5 gap-x-2 text-[11px] font-medium text-slate-700">
+          <div class="flex items-center gap-2">
+            <span class="tcs-btn status-answered !w-7 !h-6 !text-[11px] pointer-events-none" id="count-answered">0</span>
+            <span>Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="tcs-btn status-not-answered !w-7 !h-6 !text-[11px] pointer-events-none" id="count-not-answered">0</span>
+            <span>Not Answered</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="tcs-btn status-not-visited !w-7 !h-6 !text-[11px] pointer-events-none" id="count-not-visited">100</span>
+            <span>Not Visited</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="tcs-btn status-marked !w-7 !h-6 !text-[11px] pointer-events-none" id="count-marked">0</span>
+            <span>Marked for Review</span>
+          </div>
+          <div class="flex items-center gap-2 col-span-2">
+            <span class="tcs-btn status-answered-marked !w-7 !h-6 !text-[11px] pointer-events-none" id="count-answered-marked">0</span>
+            <span>Answered &amp; Marked for Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Section Label -->
+      <div class="bg-[#0b5394] text-white px-3 py-2 text-xs font-bold flex items-center justify-between">
+        <span id="palette-section-title" class="truncate">Section Palette</span>
+        <span id="palette-section-range" class="text-sky-200 flex-shrink-0 ml-2">Q1–Q25</span>
+      </div>
+
+      <!-- Question Grid -->
+      <div class="flex-1 overflow-y-auto p-3">
+        <div class="text-[11px] font-semibold text-slate-600 mb-2">Choose a Question</div>
+        <div id="palette-grid" class="grid grid-cols-5 gap-2.5">
+          <!-- Buttons rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Submit Exam Button -->
+      <div class="p-3 bg-white border-t border-slate-300">
+        <button id="btn-submit-open" class="w-full py-2.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+          Submit Exam
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submit-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0b5394] text-white px-5 py-3 font-bold text-base">
+        Exam Summary &amp; Final Submission
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-700">Are you sure you want to submit your test? You will not be able to change your answers after submission.</p>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-emerald-50 border border-emerald-200 rounded p-2.5 flex justify-between">
+            <span class="text-emerald-800 font-medium">Answered</span>
+            <span class="font-bold text-emerald-700" id="modal-answered">0</span>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded p-2.5 flex justify-between">
+            <span class="text-red-800 font-medium">Not Answered</span>
+            <span class="font-bold text-red-700" id="modal-not-answered">0</span>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded p-2.5 flex justify-between">
+            <span class="text-purple-800 font-medium">Marked for Review</span>
+            <span class="font-bold text-purple-700" id="modal-marked">0</span>
+          </div>
+          <div class="bg-slate-100 border border-slate-300 rounded p-2.5 flex justify-between">
+            <span class="text-slate-700 font-medium">Not Visited</span>
+            <span class="font-bold text-slate-800" id="modal-not-visited">0</span>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-submit-cancel" class="px-4 py-2 text-sm font-semibold rounded bg-slate-200 hover:bg-slate-300 text-slate-800">
+            Cancel
+          </button>
+          <button id="btn-submit-confirm" class="px-5 py-2 text-sm font-bold rounded bg-emerald-600 hover:bg-emerald-700 text-white shadow">
+            Yes, Submit Exam
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULT & ANALYSIS DASHBOARD ==================== -->
+  <div id="result-container" class="hidden flex-1 overflow-y-auto bg-slate-100 p-3 sm:p-6">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <!-- Top Result Banner -->
+      <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#0b5394] to-[#1d6fb8] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold">Exam Result &amp; Performance Analysis</h2>
+            <p class="text-xs sm:text-sm text-sky-100 mt-0.5">Candidate: <strong>SANJAY KUMAR RATRE</strong> | CSPTCL / Vyapam CBT Mock Test</p>
+          </div>
+          <button id="btn-retake" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#073763] font-bold text-sm shadow transition">
+            Retake Test
+          </button>
+        </div>
+
+        <!-- Score KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-4 sm:p-5 bg-slate-50 border-b border-slate-200">
+          <div class="bg-white rounded-lg p-3 border border-blue-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Score</div>
+            <div class="text-2xl font-bold text-[#0b5394] mt-1" id="res-score">0.00</div>
+            <div class="text-[11px] text-slate-400">out of 100</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-emerald-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Correct</div>
+            <div class="text-2xl font-bold text-emerald-600 mt-1" id="res-correct">0</div>
+            <div class="text-[11px] text-emerald-600">+1 mark each</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-red-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Incorrect</div>
+            <div class="text-2xl font-bold text-red-600 mt-1" id="res-incorrect">0</div>
+            <div class="text-[11px] text-red-500">-0.25 mark each</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-slate-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Unattempted</div>
+            <div class="text-2xl font-bold text-slate-600 mt-1" id="res-skipped">0</div>
+            <div class="text-[11px] text-slate-400">0 marks</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-indigo-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Accuracy</div>
+            <div class="text-2xl font-bold text-indigo-600 mt-1" id="res-accuracy">0%</div>
+            <div class="text-[11px] text-slate-400">of attempted</div>
+          </div>
+          <div class="bg-white rounded-lg p-3 border border-amber-200 shadow-sm text-center">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Time Taken</div>
+            <div class="text-xl sm:text-2xl font-bold text-amber-600 mt-1 font-mono" id="res-time">00:00</div>
+            <div class="text-[11px] text-slate-400">of 120:00</div>
+          </div>
+        </div>
+
+        <!-- Section-wise Breakdown Table -->
+        <div class="p-4 sm:p-5">
+          <h3 class="text-base font-bold text-slate-800 mb-3">Section-wise Performance Breakdown</h3>
+          <div class="overflow-x-auto rounded-lg border border-slate-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 text-slate-700 text-xs uppercase font-bold">
+                <tr>
+                  <th class="px-4 py-2.5">Section</th>
+                  <th class="px-3 py-2.5 text-center">Total Qs</th>
+                  <th class="px-3 py-2.5 text-center">Attempted</th>
+                  <th class="px-3 py-2.5 text-center text-emerald-700">Correct</th>
+                  <th class="px-3 py-2.5 text-center text-red-700">Incorrect</th>
+                  <th class="px-3 py-2.5 text-center">Marks</th>
+                  <th class="px-3 py-2.5 text-center">Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="section-breakdown-body" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Answer Key & Review Mode -->
+      <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-800">Answer Key &amp; Detailed Review</h3>
+          <div class="flex flex-wrap gap-1.5" id="review-filters">
+            <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0b5394] text-white">All (100)</button>
+            <button data-filter="correct" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-emerald-50">Correct</button>
+            <button data-filter="incorrect" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-red-50">Incorrect</button>
+            <button data-filter="unattempted" class="filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">Unattempted</button>
+          </div>
+        </div>
+        <div id="review-list" class="divide-y divide-slate-200 p-4 sm:p-5 space-y-4">
+          <!-- Review cards rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT & 100 VERIFIED MCQs ==================== -->
+  <script>
+    const SECTIONS = [
+      { id: 0, name: "छत्तीसगढ़ का सामान्य ज्ञान", short: "CG GK", start: 0, end: 24, count: 25 },
+      { id: 1, name: "कम्प्यूटर की सामान्य जानकारी", short: "Computer", start: 25, end: 39, count: 15 },
+      { id: 2, name: "सामान्य मानसिक योग्यता", short: "Reasoning", start: 40, end: 54, count: 15 },
+      { id: 3, name: "सामान्य गणित", short: "Maths", start: 55, end: 69, count: 15 },
+      { id: 4, name: "सामान्य हिन्दी", short: "Hindi", start: 70, end: 89, count: 20 },
+      { id: 5, name: "सामान्य अंग्रेजी", short: "English", start: 90, end: 99, count: 10 }
+    ];
+
+    // 100 Unique, Syllabus-Aligned, Verified MCQs with Randomized Correct Options (0=A, 1=B, 2=C, 3=D)
+    const QUESTIONS = [
+      // ================= SECTION 1: छत्तीसगढ़ का सामान्य ज्ञान (Q1-Q25) =================
+      { sec: 0, q: "छत्तीसगढ़ में 1857 की क्रांति के महान सेनानी वीर नारायण सिंह किस जमींदारी के जमींदार थे?", opts: ["सक्ती", "सोनाखान", "खैरागढ़", "परलकोट"], ans: 1, exp: "शहीद वीर नारायण सिंह बलौदाबाजार जिले की सोनाखान जमींदारी के जमींदार थे।" },
+      { sec: 0, q: "बस्तर का प्रसिद्ध 'भूमकाल विद्रोह' (1910) किसके नेतृत्व में हुआ था?", opts: ["गेंदसिंह", "हनुमान सिंह", "गुण्डाधूर", "कंदरा सिंह"], ans: 2, exp: "1910 में बस्तर में हुए भूमकाल विद्रोह का नेतृत्व गुण्डाधूर ने किया था।" },
+      { sec: 0, q: "छत्तीसगढ़ राज्य की सबसे ऊंची चोटी 'गौरलाटा' किस जिले में स्थित है?", opts: ["बलरामपुर", "जशपुर", "कोरिया", "सरगुजा"], ans: 0, exp: "गौरलाटा चोटी (1225 मीटर) बलरामपुर जिले के सामरी पाट में स्थित है।" },
+      { sec: 0, q: "छत्तीसगढ़ की सबसे लंबी नदी (लंबाई के आधार पर जो राज्य में बहती है) कौन सी है?", opts: ["महानदी", "इंद्रावती", "हसदेव", "शिवनाथ"], ans: 3, exp: "शिवनाथ नदी (290 किमी) पूरी तरह छत्तीसगढ़ में बहने वाली सबसे लंबी नदी है।" },
+      { sec: 0, q: "2011 की जनगणना के अनुसार छत्तीसगढ़ का लिंगानुपात कितना है?", opts: ["979", "991", "989", "965"], ans: 1, exp: "2011 की जनगणना के अनुसार छत्तीसगढ़ का लिंगानुपात 991 महिलाएं प्रति 1000 पुरुष है।" },
+      { sec: 0, q: "प्रसिद्ध पुरातात्विक स्थल 'सिरपुर' किस नदी के तट पर स्थित है?", opts: ["शिवनाथ", "खारून", "अरपा", "महानदी"], ans: 3, exp: "महासमुंद जिले में स्थित सिरपुर महानदी के तट पर अवस्थित है।" },
+      { sec: 0, q: "छत्तीसगढ़ी जनऊला 'एक चिरई अइसन, पूछी म पइसा' का क्या अर्थ है?", opts: ["मोर", "तोता", "दीपक", "तितली"], ans: 0, exp: "मोर के पंख (पूंछ) में सिक्के जैसी आकृति होती है।" },
+      { sec: 0, q: "छत्तीसगढ़ की प्रसिद्ध लोक गायन शैली 'पंडवानी' की कापालिक शैली से संबंधित कलाकार कौन हैं?", opts: ["ममता चंद्राकर", "तीजन बाई", "ऋतु वर्मा", "अल्का चंद्राकर"], ans: 1, exp: "पद्मविभूषण तीजन बाई पंडवानी की कापालिक शैली की विश्व प्रसिद्ध कलाकार हैं।" },
+      { sec: 0, q: "प्रसिद्ध 'पंथी नृत्य' छत्तीसगढ़ के किस समुदाय से संबंधित है?", opts: ["गोण्ड", "कंवर", "सतनामी", "राउत"], ans: 2, exp: "पंथी नृत्य सतनामी समुदाय का प्रसिद्ध लोक नृत्य है।" },
+      { sec: 0, q: "छत्तीसगढ़ में 'हरेली' त्यौहार किस माह में मनाया जाता है?", opts: ["भाद्रपद", "आश्विन", "कार्तिक", "श्रावण"], ans: 3, exp: "हरेली छत्तीसगढ़ का प्रथम त्यौहार है, जो श्रावण मास की अमावस्या को मनाया जाता है।" },
+      { sec: 0, q: "'घोटुल' युवागृह प्रथा किस जनजाति में प्रचलित है?", opts: ["मुरिया (माड़िया)", "उरांव", "कोरवा", "बिरहोर"], ans: 0, exp: "घोटुल युवागृह परंपरा बस्तर क्षेत्र की मुरिया जनजाति में प्रचलित है।" },
+      { sec: 0, q: "छत्तीसगढ़ी हाना 'अरई रई म भइंसा चरय, खपरी म मोंगरा फूलय' का आशय किससे है?", opts: ["असंभव बात करना", "परिश्रम का फल", "समय का महत्व", "एकता में बल"], ans: 0, exp: "यह हाना असंभव या बढ़ा-चढ़ाकर की गई बातों को दर्शाता है।" },
+      { sec: 0, q: "छत्तीसगढ़ के किस जिले को 'धान का कटोरा' नहीं बल्कि 'बस्तर का प्रवेश द्वार' कहा जाता है?", opts: ["सुकमा", "कांकेर", "नारायणपुर", "कोंडागांव"], ans: 3, exp: "कोंडागांव में स्थित केशकाल घाटी को बस्तर का प्रवेश द्वार कहा जाता है।" },
+      { sec: 0, q: "छत्तीसगढ़ में 'भोरमदेव मंदिर' का निर्माण किस राजवंश के शासकों ने करवाया था?", opts: ["कल्चुरी", "पाण्डुवंशी", "फणिनागवंशी", "छिंदक नागवंशी"], ans: 2, exp: "कवर्धा स्थित भोरमदेव मंदिर का निर्माण फणिनागवंशी शासक गोपालदेव ने 1089 ई. में करवाया था।" },
+      { sec: 0, q: "छत्तीसगढ़ में पंचायती राज व्यवस्था कितने स्तरीय है?", opts: ["दो स्तरीय", "तीन स्तरीय", "चार स्तरीय", "एक स्तरीय"], ans: 1, exp: "ग्राम पंचायत, जनपद पंचायत और जिला पंचायत — यह त्रि-स्तरीय व्यवस्था है।" },
+      { sec: 0, q: "छत्तीसगढ़ में 'कोसा रेशम' (Tussar Silk) का सर्वाधिक उत्पादन किस क्षेत्र में होता है?", opts: ["सरगुजा", "कांकेर", "राजनांदगांव", "जांजगीर-चांपा"], ans: 3, exp: "जांजगीर-चांपा जिला कोसा रेशम के उत्पादन के लिए राज्यभर में प्रसिद्ध है।" },
+      { sec: 0, q: "छत्तीसगढ़ राज्य विद्युत उत्पादन कंपनी लिमिटेड (CSPGCL) का मुख्य ताप विद्युत केंद्र कोरबा किस संसाधन पर आधारित है?", opts: ["कोयला", "प्राकृतिक गैस", "सौर ऊर्जा", "परमाणु ऊर्जा"], ans: 0, exp: "कोरबा को छत्तीसगढ़ की ऊर्जा राजधानी कहा जाता है, जहाँ कोयला आधारित ताप विद्युत संयंत्र हैं।" },
+      { sec: 0, q: "छत्तीसगढ़ में 'बैलाडीला' की पहाड़ियां किस खनिज के विशाल भंडार के लिए प्रसिद्ध हैं?", opts: ["बॉक्साइट", "लौह अयस्क", "चूना पत्थर", "टिन"], ans: 1, exp: "दंतेवाड़ा जिले में स्थित बैलाडीला उच्च गुणवत्ता के हेमेटाइट लौह अयस्क के लिए विश्व प्रसिद्ध है।" },
+      { sec: 0, q: "देश का एकमात्र 'टिन' उत्पादक राज्य कौन सा है?", opts: ["झारखंड", "ओडिशा", "छत्तीसगढ़", "मध्य प्रदेश"], ans: 2, exp: "भारत में टिन का व्यावसायिक उत्पादन केवल छत्तीसगढ़ (दंतेवाड़ा, सुकमा, बस्तर) में होता है।" },
+      { sec: 0, q: "छत्तीसगढ़ राज्य का कुल भौगोलिक क्षेत्रफल लगभग कितना है?", opts: ["1,18,520 वर्ग किमी", "1,45,300 वर्ग किमी", "1,29,400 वर्ग किमी", "1,35,192 वर्ग किमी"], ans: 3, exp: "छत्तीसगढ़ का क्षेत्रफल 1,35,192 वर्ग किलोमीटर है।" },
+      { sec: 0, q: "छत्तीसगढ़ विधानसभा की कुल निर्वाचित सदस्य संख्या कितनी है?", opts: ["90", "85", "91", "92"], ans: 0, exp: "छत्तीसगढ़ विधानसभा में कुल 90 निर्वाचित सीटें हैं।" },
+      { sec: 0, q: "प्रसिद्ध 'चित्रकूट जलप्रपात' किस नदी पर स्थित है?", opts: ["शबरी", "इंद्रावती", "महानदी", "दूध नदी"], ans: 1, exp: "भारत का नियाग्रा कहलाने वाला चित्रकूट जलप्रपात बस्तर जिले में इंद्रावती नदी पर स्थित है।" },
+      { sec: 0, q: "छत्तीसगढ़ का प्रथम 'बायोस्फीयर रिजर्व' कौन सा है?", opts: ["इंद्रावती", "उदंती-सीतानदी", "अचानकमार-अमरकंटक", "गुरु घासीदास"], ans: 2, exp: "अचानकमार-अमरकंटक छत्तीसगढ़ का पहला बायोस्फीयर रिजर्व है।" },
+      { sec: 0, q: "छत्तीसगढ़ी भाषा के प्रथम महाकाव्य 'कहारिन' की नहीं बल्कि 'छत्तीसगढ़ी रामायण' के रचयिता के रूप में किसे जाना जाता है?", opts: ["पंडित सुंदरलाल शर्मा", "माधवराव सप्रे", "ठाकुर जगमोहन सिंह", "मुकुटधर पांडेय"], ans: 0, exp: "पंडित सुंदरलाल शर्मा ने छत्तीसगढ़ी साहित्य में महान योगदान दिया और उन्हें छत्तीसगढ़ का गांधी भी कहा जाता है।" },
+      { sec: 0, q: "छत्तीसगढ़ राज्य में सर्वाधिक वन क्षेत्रफल वाला जिला (मुख्य रूप से प्रतिशत/क्षेत्रफल) कौन सा है?", opts: ["दुर्ग", "बेमेतरा", "जांजगीर-चांपा", "सरगुजा"], ans: 3, exp: "सरगुजा व बस्तर संभाग में सघन वन क्षेत्र हैं, दिए गए विकल्पों में सरगुजा सर्वाधिक वन क्षेत्र वाला जिला है।" },
+
+      // ================= SECTION 2: कम्प्यूटर की सामान्य जानकारी (Q26-Q40) =================
+      { sec: 1, q: "CPU का कौन सा भाग अंकगणितीय और तार्किक संक्रियाएँ (Arithmetic & Logical Operations) करता है?", opts: ["CU", "ALU", "MU", "Register"], ans: 1, exp: "ALU (Arithmetic Logic Unit) सभी गणितीय और तार्किक गणनाएँ करता है।" },
+      { sec: 1, q: "निम्न में से कौन सा एक 'इनपुट डिवाइस' (Input Device) नहीं है?", opts: ["स्कैनर", "माउस", "कीबोर्ड", "प्लॉटर"], ans: 3, exp: "प्लॉटर (Plotter) एक आउटपुट डिवाइस है जिसका उपयोग बड़े ग्राफिक्स प्रिंट करने में होता है।" },
+      { sec: 1, q: "निम्न में से कौन सा एक 'नॉन-इम्पैक्ट प्रिंटर' (Non-Impact Printer) का उदाहरण है?", opts: ["लेजर प्रिंटर", "डॉट मैट्रिक्स प्रिंटर", "डेजी व्हील प्रिंटर", "लाइन प्रिंटर"], ans: 0, exp: "लेजर प्रिंटर और इंकजेट प्रिंटर नॉन-इम्पैक्ट प्रिंटर हैं।" },
+      { sec: 1, q: "निम्नलिखित में से कौन सा एक 'ओपन सोर्स ऑपरेटिंग सिस्टम' (Open Source OS) है?", opts: ["Windows 11", "macOS", "Linux", "MS-DOS"], ans: 2, exp: "Linux एक ओपन सोर्स ऑपरेटिंग सिस्टम है, जबकि अन्य कमर्शियल/प्रोपराइटरी OS हैं।" },
+      { sec: 1, q: "MS-Excel में किसी सेल में फॉर्मूला (Formula) शुरू करने के लिए किस चिह्न का उपयोग किया जाता है?", opts: ["#", "=", "$", "@"], ans: 1, exp: "MS-Excel में हर फॉर्मूला '=' (बराबर) चिह्न से शुरू होता है।" },
+      { sec: 1, q: "MS-PowerPoint में स्लाइड शो (Slide Show) वर्तमान स्लाइड से शुरू करने के लिए किस शॉर्टकट कुंजी का उपयोग किया जाता है?", opts: ["F5", "Ctrl + F5", "Alt + F5", "Shift + F5"], ans: 3, exp: "वर्तमान स्लाइड से स्लाइड शो चलाने के लिए Shift + F5 और शुरुआत से चलाने के लिए F5 दबाया जाता है।" },
+      { sec: 1, q: "MS-Word में चयनित टेक्स्ट को 'इटैलिक' (Italic) करने की शॉर्टकट कुंजी क्या है?", opts: ["Ctrl + I", "Ctrl + B", "Ctrl + U", "Ctrl + K"], ans: 0, exp: "Ctrl + I का उपयोग टेक्स्ट को इटैलिक करने के लिए किया जाता है।" },
+      { sec: 1, q: "ईमेल (Email) में 'BCC' का पूर्ण रूप क्या है?", opts: ["Binary Carbon Copy", "Blind Carbon Copy", "Basic Carbon Copy", "Business Carbon Copy"], ans: 1, exp: "BCC का अर्थ Blind Carbon Copy होता है, जिससे अन्य प्राप्तकर्ताओं को पता नहीं चलता कि ईमेल किसे भेजा गया है।" },
+      { sec: 1, q: "निम्नलिखित में से कौन सा एक प्रसिद्ध 'एंटीवायरस सॉफ्टवेयर' (Antivirus Software) है?", opts: ["WinRAR", "Adobe Reader", "Quick Heal", "Google Chrome"], ans: 2, exp: "Quick Heal एक लोकप्रिय एंटीवायरस सॉफ्टवेयर है।" },
+      { sec: 1, q: "एक मानक DVD (Single Layer, Single Sided) की लगभग स्टोरेज क्षमता कितनी होती है?", opts: ["700 MB", "1.44 MB", "25 GB", "4.7 GB"], ans: 3, exp: "एक मानक DVD की क्षमता लगभग 4.7 GB होती है जबकि CD की 700 MB होती है।" },
+      { sec: 1, q: "निम्न में से कौन सा एक प्रारंभिक सर्च इंजन (Search Engine) है?", opts: ["AltaVista", "Windows Media Player", "Excel", "Avast"], ans: 0, exp: "AltaVista और Google दोनों सर्च इंजन हैं।" },
+      { sec: 1, q: "AI (Artificial Intelligence) के क्षेत्र में 'LLM' का पूर्ण रूप क्या होता है?", opts: ["Low Level Memory", "Large Language Model", "Logical Link Module", "Linear Load Machine"], ans: 1, exp: "LLM का पूर्ण रूप Large Language Model है (जैसे Gemini, GPT)।" },
+      { sec: 1, q: "मल्टीमीडिया (Multimedia) में मुख्यतः कौन-कौन से तत्व शामिल होते हैं?", opts: ["केवल टेक्स्ट", "केवल हार्डवेयर", "टेक्स्ट, ऑडियो, वीडियो, इमेज और एनिमेशन", "केवल प्रिंटर और स्कैनर"], ans: 2, exp: "मल्टीमीडिया विभिन्न मीडिया रूपों जैसे टेक्स्ट, ऑडियो, वीडियो, ग्राफिक्स और एनिमेशन का संयोजन है।" },
+      { sec: 1, q: "MS-DOS किस प्रकार का इंटरफ़ेस प्रदान करता है?", opts: ["GUI", "Touch Interface", "Voice Interface", "CLI (Command Line Interface)"], ans: 3, exp: "MS-DOS एक कमांड लाइन इंटरफ़ेस (CLI) आधारित ऑपरेटिंग सिस्टम है।" },
+      { sec: 1, q: "YouTube मुख्यतः किस प्रकार की ऑनलाइन सेवा है?", opts: ["वीडियो शेयरिंग प्लेटफॉर्म", "स्प्रेडशीट सॉफ्टवेयर", "एंटीवायरस", "ऑपरेटिंग सिस्टम"], ans: 0, exp: "YouTube एक ऑनलाइन वीडियो शेयरिंग और स्ट्रीमिंग प्लेटफॉर्म है।" },
+
+      // ================= SECTION 3: सामान्य मानसिक योग्यता (Q41-Q55) =================
+      { sec: 2, q: "श्रृंखला को पूरा करें: 3, 7, 15, 31, 63, ?", opts: ["125", "127", "129", "124"], ans: 1, exp: "पैटर्न: पिछली संख्या × 2 + 1। (63 × 2) + 1 = 127।" },
+      { sec: 2, q: "विषम शब्द (Odd One Out) का चयन कीजिए:", opts: ["सोना", "चांदी", "तांबा", "ग्रेफाइट"], ans: 3, exp: "सोना, चांदी और तांबा धातु हैं जबकि ग्रेफाइट एक अधातु है।" },
+      { sec: 2, q: "यदि किसी कूट भाषा में 'CAT' को '24' और 'DOG' को '26' लिखा जाता है, तो 'MAN' को क्या लिखा जाएगा?", opts: ["28", "27", "29", "30"], ans: 0, exp: "अक्षरों के स्थान का योग: M(13) + A(1) + N(14) = 28।" },
+      { sec: 2, q: "अक्षर श्रृंखला को पूरा करें: A, C, F, J, O, ?", opts: ["T", "U", "V", "W"], ans: 1, exp: "अंतर क्रमशः +2, +3, +4, +5, +6 है। O(15) + 6 = 21 (U)।" },
+      { sec: 2, q: "जिस प्रकार 'पुस्तक' का संबंध 'लेखक' से है, उसी प्रकार 'गीत' का संबंध किससे है?", opts: ["मंच", "श्रोता", "गीतकार", "किताब"], ans: 2, exp: "पुस्तक को लेखक लिखता है, उसी प्रकार गीत को गीतकार लिखता है।" },
+      { sec: 2, q: "यदि '+' का अर्थ '×', '×' का अर्थ '-', '-' का अर्थ '÷' और '÷' का अर्थ '+' हो, तो 8 + 3 × 6 - 2 ÷ 4 का मान क्या होगा?", opts: ["20", "22", "24", "25"], ans: 3, exp: "नया समीकरण: 8 × 3 - 6 ÷ 2 + 4 = 24 - 3 + 4 = 25।" },
+      { sec: 2, q: "राम का मुख पूर्व की ओर है। वह दाएं मुड़ता है और 10 मीटर चलता है, फिर दाएं मुड़ता है और 10 मीटर चलता है। अब उसका मुख किस दिशा में है?", opts: ["पश्चिम", "पूर्व", "उत्तर", "दक्षिण"], ans: 0, exp: "पूर्व → दाएं (दक्षिण) → दाएं (पश्चिम)। अतः अब मुख पश्चिम दिशा में है।" },
+      { sec: 2, q: "एक तस्वीर की ओर इशारा करते हुए सीमा ने कहा, 'यह मेरे दादाजी के इकलौते बेटे का बेटा है।' वह व्यक्ति सीमा से किस प्रकार संबंधित है?", opts: ["चाचा", "भाई", "पिता", "चचेरा भाई"], ans: 1, exp: "दादाजी का इकलौता बेटा = पिता; पिता का बेटा = भाई।" },
+      { sec: 2, q: "लुप्त संख्या ज्ञात कीजिए: (4, 9, 16), (25, 36, 49), (64, 81, ?)", opts: ["90", "96", "100", "121"], ans: 2, exp: "ये क्रमशः वर्ग संख्याएं हैं: 2², 3², 4², 5², 6², 7², 8², 9², 10² = 100।" },
+      { sec: 2, q: "निम्नलिखित श्रृंखला में कौन सी संख्या गलत है? 2, 6, 12, 20, 31, 42", opts: ["6", "12", "20", "31"], ans: 3, exp: "अंतर क्रमशः +4, +6, +8, +10, +12 होना चाहिए। 20 + 10 = 30 होना चाहिए न कि 31।" },
+      { sec: 2, q: "एक पंक्ति में राहुल बाएं से 12वें और दाएं से 18वें स्थान पर है। पंक्ति में कुल कितने छात्र हैं?", opts: ["29", "30", "28", "31"], ans: 0, exp: "कुल छात्र = बाएं + दाएं - 1 = 12 + 18 - 1 = 29।" },
+      { sec: 2, q: "यदि आज सोमवार है, तो 61 दिन बाद कौन सा दिन होगा?", opts: ["मंगलवार", "शनिवार", "रविवार", "बुधवार"], ans: 1, exp: "61 को 7 से भाग देने पर शेष 5 बचता है। सोमवार + 5 दिन = शनिवार।" },
+      { sec: 2, q: "श्रृंखला को पूरा करें: B2D, E5G, H8J, ?", opts: ["K10M", "L11N", "K11M", "J11L"], ans: 2, exp: "अक्षर +3 आगे बढ़ रहे हैं (B→E→H→K, D→G→J→M) और संख्या +3 (2→5→8→11)। सही उत्तर K11M।" },
+      { sec: 2, q: "यदि 5 * 3 = 16 और 7 * 2 = 18 हो, तो 6 * 4 = ?", opts: ["24", "22", "26", "20"], ans: 3, exp: "पैटर्न: (a + b) × 2। (6 + 4) × 2 = 20।" },
+      { sec: 2, q: "घड़ी में 3:00 बजे घंटे और मिनट की सुई के बीच कितने डिग्री का कोण बनता है?", opts: ["90°", "60°", "120°", "45°"], ans: 0, exp: "3 बजे दोनों सुइयां समकोण (90°) बनाती हैं।" },
+
+      // ================= SECTION 4: सामान्य गणित (Q56-Q70) =================
+      { sec: 3, q: "सबसे छोटी अभाज्य संख्या (Smallest Prime Number) कौन सी है?", opts: ["1", "2", "3", "0"], ans: 1, exp: "2 सबसे छोटी और एकमात्र सम अभाज्य संख्या है।" },
+      { sec: 3, q: "0.75 को साधारण भिन्न के सरलतम रूप में क्या लिखेंगे?", opts: ["7/5", "1/4", "4/3", "3/4"], ans: 3, exp: "0.75 = 75/100 = 3/4।" },
+      { sec: 3, q: "√1296 का मान क्या होगा?", opts: ["36", "34", "38", "32"], ans: 0, exp: "36 × 36 = 1296।" },
+      { sec: 3, q: "12, 18 और 24 का लघुत्तम समापवर्त्य (LCM) क्या है?", opts: ["48", "72", "36", "96"], ans: 1, exp: "12, 18 और 24 का LCM = 72 है।" },
+      { sec: 3, q: "प्रथम 5 विषम प्राकृत संख्याओं (1, 3, 5, 7, 9) का औसत क्या होगा?", opts: ["4", "6", "5", "7"], ans: 2, exp: "योग = 1+3+5+7+9 = 25। औसत = 25/5 = 5।" },
+      { sec: 3, q: "250 का 40% कितना होगा?", opts: ["80", "90", "110", "100"], ans: 3, exp: "250 × (40/100) = 100।" },
+      { sec: 3, q: "एक कार 60 किमी/घंटा की चाल से 2 घंटे 30 मिनट में कितनी दूरी तय करेगी?", opts: ["150 किमी", "120 किमी", "140 किमी", "160 किमी"], ans: 0, exp: "दूरी = चाल × समय = 60 × 2.5 = 150 किमी।" },
+      { sec: 3, q: "₹2000 पर 5% वार्षिक ब्याज की दर से 3 वर्षों का साधारण ब्याज क्या होगा?", opts: ["₹250", "₹300", "₹350", "₹400"], ans: 1, exp: "SI = (P × R × T) / 100 = (2000 × 5 × 3) / 100 = ₹300।" },
+      { sec: 3, q: "एक वस्तु को ₹400 में खरीदकर ₹500 में बेचा गया। लाभ प्रतिशत क्या है?", opts: ["20%", "30%", "25%", "15%"], ans: 2, exp: "लाभ = ₹100। लाभ% = (100/400) × 100 = 25%।" },
+      { sec: 3, q: "₹600 को A और B के बीच 2:3 के अनुपात में बांटने पर B को कितने रुपये मिलेंगे?", opts: ["₹240", "₹300", "₹400", "₹360"], ans: 3, exp: "B का हिस्सा = (3/5) × 600 = ₹360।" },
+      { sec: 3, q: "एक गांव की जनसंख्या 1000 है। यदि इसमें प्रतिवर्ष 10% की वृद्धि हो, तो 2 वर्ष बाद जनसंख्या कितनी होगी?", opts: ["1210", "1200", "1110", "1300"], ans: 0, exp: "1000 × (1.1)² = 1000 × 1.21 = 1210।" },
+      { sec: 3, q: "एक त्रिभुज के दो कोण 50° और 60° हैं। तीसरे कोण का मान क्या होगा?", opts: ["60°", "70°", "80°", "90°"], ans: 1, exp: "त्रिभुज के तीनों कोणों का योग 180° होता है। तीसरा कोण = 180° - (50° + 60°) = 70°।" },
+      { sec: 3, q: "एक आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है। इसका क्षेत्रफल क्या होगा?", opts: ["40 वर्ग सेमी", "80 वर्ग सेमी", "96 वर्ग सेमी", "100 वर्ग सेमी"], ans: 2, exp: "क्षेत्रफल = लंबाई × चौड़ाई = 12 × 8 = 96 वर्ग सेमी।" },
+      { sec: 3, q: "एक घन (Cube) की भुजा 5 सेमी है। इसका आयतन क्या होगा?", opts: ["25 घन सेमी", "75 घन सेमी", "150 घन सेमी", "125 घन सेमी"], ans: 3, exp: "घन का आयतन = भुजा³ = 5³ = 125 घन सेमी।" },
+      { sec: 3, q: "2.5 किलोमीटर में कितने मीटर होते हैं?", opts: ["2500 मीटर", "250 मीटर", "25 मीटर", "25000 मीटर"], ans: 0, exp: "1 किमी = 1000 मीटर, इसलिए 2.5 किमी = 2500 मीटर।" },
+
+      // ================= SECTION 5: सामान्य हिन्दी (Q71-Q90) =================
+      { sec: 4, q: "निम्नलिखित में से शुद्ध वर्तनी वाले शब्द का चयन कीजिए:", opts: ["कवयित्री", "कवियत्री", "कविईत्री", "कवयत्री"], ans: 0, exp: "शुद्ध वर्तनी 'कवयित्री' है।" },
+      { sec: 4, q: "हिन्दी वर्णमाला में 'अयोगवाह' वर्ण कौन से हैं?", opts: ["अ, आ", "अं, अः", "इ, ई", "क, ख"], ans: 1, exp: "अनुस्वार (अं) और विसर्ग (अः) को अयोगवाह कहा जाता है।" },
+      { sec: 4, q: "'दही' शब्द का लिंग क्या है?", opts: ["स्त्रीलिंग", "नपुंसकलिंग", "पुल्लिंग", "उभयलिंग"], ans: 2, exp: "व्याकरण की दृष्टि से 'दही' पुल्लिंग शब्द है (जैसे: दही खट्टा है)।" },
+      { sec: 4, q: "'प्राण' शब्द का प्रयोग सदैव किस वचन में होता है?", opts: ["एकवचन", "द्विवचन", "कोई नहीं", "बहुवचन"], ans: 3, exp: "प्राण, हस्ताक्षर, आंसू आदि शब्द सदैव बहुवचन में प्रयुक्त होते हैं।" },
+      { sec: 4, q: "'बुढ़ापा' किस प्रकार की संज्ञा है?", opts: ["भाववाचक संज्ञा", "जातिवाचक संज्ञा", "व्यक्तिवाचक संज्ञा", "द्रव्यवाचक संज्ञा"], ans: 0, exp: "बुढ़ापा एक अवस्था/भाव को दर्शाता है, इसलिए यह भाववाचक संज्ञा है।" },
+      { sec: 4, q: "'वह मेरी पुस्तक है' वाक्य में 'मेरी' किस प्रकार का शब्द है?", opts: ["क्रिया", "सर्वनाम (सार्वनामिक)", "अव्यय", "विस्मयादिबोधक"], ans: 1, exp: "'मेरी' संज्ञा (पुस्तक) से पहले आकर उसकी ओर संकेत कर रहा है।" },
+      { sec: 4, q: "'यथाशक्ति' शब्द में कौन सा समास है?", opts: ["तत्पुरुष समास", "द्वंद्व समास", "अव्ययीभाव समास", "कर्मधारय समास"], ans: 2, exp: "यथाशक्ति (शक्ति के अनुसार) में पहला पद अव्यय होने से अव्ययीभाव समास है।" },
+      { sec: 4, q: "'विद्यालय' शब्द में कौन सी संधि है?", opts: ["गुण संधि", "यण संधि", "व्यंजन संधि", "दीर्घ स्वर संधि"], ans: 3, exp: "विद्या + आलय = विद्यालय (आ + आ = आ) दीर्घ स्वर संधि का उदाहरण है।" },
+      { sec: 4, q: "'मनोहर' शब्द का सही संधि-विच्छेद क्या है?", opts: ["मनः + हर", "मनो + हर", "मन + हर", "मना + हर"], ans: 0, exp: "मनः + हर = मनोहर (विसर्ग संधि)।" },
+      { sec: 4, q: "निम्नलिखित में से 'तत्सम' शब्द कौन सा है?", opts: ["आग", "अग्नि", "सूरज", "दूध"], ans: 1, exp: "अग्नि संस्कृत से सीधे आया हुआ तत्सम शब्द है; इसका तद्भव रूप 'आग' है।" },
+      { sec: 4, q: "'कमल' शब्द का पर्यायवाची शब्द कौन सा नहीं है?", opts: ["पंकज", "जलज", "जलद", "सरोज"], ans: 2, exp: "जलद का अर्थ 'बादल' होता है, जबकि पंकज, जलज और सरोज कमल के पर्यायवाची हैं।" },
+      { sec: 4, q: "'अमृत' शब्द का विलोम शब्द क्या है?", opts: ["मधु", "सुधा", "पीयूष", "विष"], ans: 3, exp: "अमृत का विलोम विष होता है।" },
+      { sec: 4, q: "'जिसकी उपमा न हो' वाक्यांश के लिए एक शब्द क्या होगा?", opts: ["अनुपम", "अजेय", "अमर", "अतुलनीय"], ans: 0, exp: "जिसकी उपमा न दी जा सके उसे 'अनुपम' कहते हैं।" },
+      { sec: 4, q: "'आँख का तारा होना' मुहावरे का क्या अर्थ है?", opts: ["बहुत गुस्सा आना", "अत्यधिक प्यारा होना", "धोखा देना", "नींद आना"], ans: 1, exp: "आँख का तारा होना का अर्थ बहुत प्यारा होना है।" },
+      { sec: 4, q: "'नाच न जाने आंगन टेढ़ा' लोकोक्ति का सही अर्थ है:", opts: ["अच्छा नृत्य करना", "आंगन छोटा होना", "अपनी अयोग्यता का दोष दूसरों पर मढ़ना", "समय बर्बाद करना"], ans: 2, exp: "जब कोई कार्य स्वयं न आए और वह बहाने बनाए तो इस लोकोक्ति का प्रयोग होता है।" },
+      { sec: 4, q: "'राजा' शब्द का विलोम शब्द कौन सा है?", opts: ["राज्ञी", "सम्राट", "मंत्री", "रंक"], ans: 3, exp: "राजा का विलोम रंक (गरीब) होता है।" },
+      { sec: 4, q: "निम्न में से 'विदेशी' (अरबी/फारसी) शब्द कौन सा है?", opts: ["किताब", "खेत", "लोटा", "पगड़ी"], ans: 0, exp: "किताब अरबी भाषा का विदेशी शब्द है।" },
+      { sec: 4, q: "'काला अक्षर भैंस बराबर' लोकोक्ति का अर्थ क्या है?", opts: ["बहुत विद्वान", "बिल्कुल अनपढ़", "काला रंग", "मेहनती व्यक्ति"], ans: 1, exp: "इसका अर्थ बिल्कुल निरक्षर या अनपढ़ होना है।" },
+      { sec: 4, q: "'सुंदर' शब्द किस व्याकरणिक कोटि में आता है?", opts: ["संज्ञा", "सर्वनाम", "विशेषण", "क्रिया"], ans: 2, exp: "सुंदर किसी संज्ञा की विशेषता बताता है, अतः यह गुणवाचक विशेषण है।" },
+      { sec: 4, q: "'राम घर जा रहा है' वाक्य में कौन सा काल है?", opts: ["भूतकाल", "भविष्यत काल", "संदिग्ध काल", "वर्तमान काल"], ans: 3, exp: "कार्य अभी चल रहा है, इसलिए यह अपूर्ण वर्तमान काल है।" },
+
+      // ================= SECTION 6: सामान्य अंग्रेजी (Q91-Q100) =================
+      { sec: 5, q: "Choose the correct article: He is ___ honest man.", opts: ["an", "a", "the", "no article"], ans: 0, exp: "'Honest' begins with a vowel sound ('o'), so 'an' is used." },
+      { sec: 5, q: "What is the plural form of 'Child'?", opts: ["Childs", "Children", "Childrens", "Childes"], ans: 1, exp: "The irregular plural form of 'child' is 'children'." },
+      { sec: 5, q: "Choose the correct preposition: The cat jumped ___ the table.", opts: ["in", "at", "onto", "between"], ans: 2, exp: "'Onto' indicates movement to a surface." },
+      { sec: 5, q: "Choose the correct passive voice: 'She writes a letter.'", opts: ["A letter was written by her.", "A letter is write by her.", "A letter has been written by her.", "A letter is written by her."], ans: 3, exp: "Simple present passive structure: Object + is/am/are + V3 + by + subject." },
+      { sec: 5, q: "Choose the synonym of 'Brave':", opts: ["Courageous", "Coward", "Timid", "Weak"], ans: 0, exp: "Courageous is a direct synonym of brave." },
+      { sec: 5, q: "Choose the antonym of 'Ancient':", opts: ["Old", "Modern", "Historic", "Antique"], ans: 1, exp: "Modern is the opposite of ancient." },
+      { sec: 5, q: "One-word substitution for 'A person who loves his country':", opts: ["Traitor", "Pilgrim", "Patriot", "Nomad"], ans: 2, exp: "A patriot is someone who strongly loves and supports their country." },
+      { sec: 5, q: "Choose the correctly spelled word:", opts: ["Recieve", "Receve", "Reecive", "Receive"], ans: 3, exp: "Follow the rule 'i before e except after c': Receive." },
+      { sec: 5, q: "Fill in the blank with the right conjunction: Work hard ___ you will fail.", opts: ["or", "and", "but", "because"], ans: 0, exp: "'Or' expresses an alternative/warning condition here." },
+      { sec: 5, q: "Change into indirect speech: He said, \"I am busy.\"", opts: ["He said that he is busy.", "He said that he was busy.", "He said he will be busy.", "He says that he was busy."], ans: 1, exp: "In indirect speech, present tense 'am' changes to past tense 'was'." }
+    ];
+
+    // Exam State
+    let currentQIndex = 0;
+    let totalSecondsLeft = 120 * 60; // 2 hours
+    let timerInterval = null;
+    let isSubmitted = false;
+
+    // Status codes: 'not-visited', 'not-answered', 'answered', 'marked', 'answered-marked'
+    let responses = QUESTIONS.map(() => ({
+      selected: null,
+      status: 'not-visited'
+    }));
+
+    // Initialize Exam
+    function initExam() {
+      isSubmitted = false;
+      currentQIndex = 0;
+      totalSecondsLeft = 120 * 60;
+      responses = QUESTIONS.map(() => ({ selected: null, status: 'not-visited' }));
+      responses[0].status = 'not-answered';
+
+      document.getElementById('result-container').classList.add('hidden');
+      document.getElementById('exam-container').classList.remove('hidden');
+      document.getElementById('section-tabs').classList.remove('hidden');
+
+      renderSectionTabs();
+      renderQuestion();
+      renderPalette();
+      updateLegendCounts();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        totalSecondsLeft--;
+        updateTimerDisplay();
+        if (totalSecondsLeft <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(totalSecondsLeft / 60);
+      const secs = totalSecondsLeft % 60;
+      const el = document.getElementById('timer-display');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (totalSecondsLeft < 300) {
+        el.classList.add('text-red-400', 'animate-pulse');
+        el.classList.remove('text-amber-300');
+      } else {
+        el.classList.remove('text-red-400', 'animate-pulse');
+        el.classList.add('text-amber-300');
+      }
+    }
+
+    function getCurrentSection() {
+      return SECTIONS.find(s => currentQIndex >= s.start && currentQIndex <= s.end) || SECTIONS[0];
+    }
+
+    function renderSectionTabs() {
+      const container = document.getElementById('section-tabs');
+      const activeSec = getCurrentSection();
+      container.innerHTML = SECTIONS.map(sec => {
+        const isActive = sec.id === activeSec.id;
+        return `
+          <button onclick="jumpToSection(${sec.id})"
+            class="px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 border ${
+              isActive
+                ? 'bg-[#0b5394] text-white border-[#073763] shadow-sm'
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-blue-50'
+            }">
+            <span>${sec.short}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${
+              isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'
+            }">${sec.count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToSection(secId) {
+      const sec = SECTIONS[secId];
+      goToQuestion(sec.start);
+    }
+
+    function goToQuestion(index) {
+      if (index < 0 || index >= QUESTIONS.length) return;
+      currentQIndex = index;
+      if (responses[currentQIndex].status === 'not-visited') {
+        responses[currentQIndex].status = 'not-answered';
+      }
+      renderSectionTabs();
+      renderQuestion();
+      renderPalette();
+      updateLegendCounts();
+      // Close mobile drawer on select
+      if (window.innerWidth < 1024) {
+        document.getElementById('palette-sidebar').classList.add('translate-x-full');
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQIndex];
+      const sec = getCurrentSection();
+      const resp = responses[currentQIndex];
+
+      document.getElementById('q-number-label').textContent = `Question No. ${currentQIndex + 1}`;
+      document.getElementById('q-section-badge').textContent = sec.name;
+      document.getElementById('q-text').textContent = q.q;
+
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('options-container');
+      optContainer.innerHTML = q.opts.map((opt, idx) => {
+        const isChecked = resp.selected === idx;
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-lg border cursor-pointer transition ${
+            isChecked
+              ? 'border-[#0b5394] bg-blue-50/70 ring-1 ring-[#0b5394]'
+              : 'border-slate-200 bg-white hover:bg-slate-50'
+          }">
+            <input type="radio" name="mcq-opt" value="${idx}" ${isChecked ? 'checked' : ''}
+              onchange="selectOption(${idx})"
+              class="mt-1 w-4 h-4 accent-[#0b5394] cursor-pointer flex-shrink-0" />
+            <div class="text-sm sm:text-base text-slate-800 leading-snug">
+              <span class="font-bold text-slate-600 mr-1.5">(${optLabels[idx]})</span>${opt}
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev').disabled = currentQIndex === 0;
+      document.getElementById('btn-prev').classList.toggle('opacity-50', currentQIndex === 0);
+    }
+
+    function selectOption(idx) {
+      responses[currentQIndex].selected = idx;
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const sec = getCurrentSection();
+      document.getElementById('palette-section-title').textContent = sec.name;
+      document.getElementById('palette-section-range').textContent = `Q${sec.start + 1}–Q${sec.end + 1}`;
+
+      const grid = document.getElementById('palette-grid');
+      let html = '';
+      for (let i = sec.start; i <= sec.end; i++) {
+        const status = responses[i].status;
+        const isCur = i === currentQIndex;
+        html += `<button onclick="goToQuestion(${i})" class="tcs-btn status-${status} ${isCur ? 'current-q' : ''}">${i + 1}</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateLegendCounts() {
+      let counts = { answered: 0, 'not-answered': 0, 'not-visited': 0, marked: 0, 'answered-marked': 0 };
+      responses.forEach(r => counts[r.status]++);
+      document.getElementById('count-answered').textContent = counts.answered;
+      document.getElementById('count-not-answered').textContent = counts['not-answered'];
+      document.getElementById('count-not-visited').textContent = counts['not-visited'];
+      document.getElementById('count-marked').textContent = counts.marked;
+      document.getElementById('count-answered-marked').textContent = counts['answered-marked'];
+    }
+
+    // Action Buttons
+    document.getElementById('btn-save-next').addEventListener('click', () => {
+      if (responses[currentQIndex].selected !== null) {
+        responses[currentQIndex].status = 'answered';
+      } else {
+        responses[currentQIndex].status = 'not-answered';
+      }
+      if (currentQIndex < QUESTIONS.length - 1) {
+        goToQuestion(currentQIndex + 1);
+      } else {
+        renderPalette();
+        updateLegendCounts();
+      }
+    });
+
+    document.getElementById('btn-mark-review').addEventListener('click', () => {
+      if (responses[currentQIndex].selected !== null) {
+        responses[currentQIndex].status = 'answered-marked';
+      } else {
+        responses[currentQIndex].status = 'marked';
+      }
+      if (currentQIndex < QUESTIONS.length - 1) {
+        goToQuestion(currentQIndex + 1);
+      } else {
+        renderPalette();
+        updateLegendCounts();
+      }
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      responses[currentQIndex].selected = null;
+      responses[currentQIndex].status = 'not-answered';
+      renderQuestion();
+      renderPalette();
+      updateLegendCounts();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (currentQIndex > 0) goToQuestion(currentQIndex - 1);
+    });
+
+    // Mobile Drawer Toggle
+    document.getElementById('toggle-palette-btn').addEventListener('click', () => {
+      document.getElementById('palette-sidebar').classList.toggle('translate-x-full');
+    });
+
+    // Submit Modal
+    document.getElementById('btn-submit-open').addEventListener('click', () => {
+      let ans = 0, notAns = 0, marked = 0, notVis = 0;
+      responses.forEach(r => {
+        if (r.status === 'answered' || r.status === 'answered-marked') ans++;
+        else if (r.status === 'not-answered') notAns++;
+        else if (r.status === 'marked') marked++;
+        else notVis++;
+      });
+      document.getElementById('modal-answered').textContent = ans;
+      document.getElementById('modal-not-answered').textContent = notAns;
+      document.getElementById('modal-marked').textContent = marked;
+      document.getElementById('modal-not-visited').textContent = notVis;
+      const modal = document.getElementById('submit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('btn-submit-cancel').addEventListener('click', () => {
+      const modal = document.getElementById('submit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-submit-confirm').addEventListener('click', () => {
+      const modal = document.getElementById('submit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      submitExam();
+    });
+
+    // Calculate & Show Results
+    function submitExam() {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      document.getElementById('exam-container').classList.add('hidden');
+      document.getElementById('section-tabs').classList.add('hidden');
+      document.getElementById('result-container').classList.remove('hidden');
+
+      let correct = 0, incorrect = 0, skipped = 0;
+      let secStats = SECTIONS.map(s => ({ name: s.name, total: s.count, attempted: 0, correct: 0, incorrect: 0 }));
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = responses[idx].selected;
+        const st = secStats[q.sec];
+        if (userAns === null) {
+          skipped++;
+        } else {
+          st.attempted++;
+          if (userAns === q.ans) {
+            correct++;
+            st.correct++;
+          } else {
+            incorrect++;
+            st.incorrect++;
+          }
+        }
+      });
+
+      const score = correct - (incorrect * 0.25);
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+      const timeUsed = (120 * 60) - totalSecondsLeft;
+      const usedMins = Math.floor(timeUsed / 60);
+      const usedSecs = timeUsed % 60;
+
+      document.getElementById('res-score').textContent = score.toFixed(2);
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-incorrect').textContent = incorrect;
+      document.getElementById('res-skipped').textContent = skipped;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-time').textContent = `${String(usedMins).padStart(2, '0')}:${String(usedSecs).padStart(2, '0')}`;
+
+      const tbody = document.getElementById('section-breakdown-body');
+      tbody.innerHTML = secStats.map(st => {
+        const marks = (st.correct - st.incorrect * 0.25).toFixed(2);
+        const acc = st.attempted > 0 ? ((st.correct / st.attempted) * 100).toFixed(0) + '%' : '—';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 font-medium text-slate-800">${st.name}</td>
+            <td class="px-3 py-2.5 text-center">${st.total}</td>
+            <td class="px-3 py-2.5 text-center">${st.attempted}</td>
+            <td class="px-3 py-2.5 text-center font-semibold text-emerald-700">${st.correct}</td>
+            <td class="px-3 py-2.5 text-center font-semibold text-red-600">${st.incorrect}</td>
+            <td class="px-3 py-2.5 text-center font-bold text-[#0b5394]">${marks}</td>
+            <td class="px-3 py-2.5 text-center text-slate-600">${acc}</td>
+          </tr>
+        `;
+      }).join('');
+
+      renderReviewList('all');
+    }
+
+    function renderReviewList(filter) {
+      const optLabels = ['A', 'B', 'C', 'D'];
+      const list = document.getElementById('review-list');
+      const items = QUESTIONS.map((q, idx) => ({ q, idx, sel: responses[idx].selected }))
+        .filter(item => {
+          if (filter === 'correct') return item.sel !== null && item.sel === item.q.ans;
+          if (filter === 'incorrect') return item.sel !== null && item.sel !== item.q.ans;
+          if (filter === 'unattempted') return item.sel === null;
+          return true;
+        });
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-500 font-medium">No questions found in this filter category.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ q, idx, sel }) => {
+        const isCorrect = sel === q.ans;
+        const isSkipped = sel === null;
+        const badge = isSkipped
+          ? `<span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">Unattempted</span>`
+          : isCorrect
+          ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Correct (+1)</span>`
+          : `<span class="text-xs px-2 py-0.5 rounded bg-red-100 text-red-800 font-semibold">Incorrect (-0.25)</span>`;
+
+        return `
+          <div class="pt-4 first:pt-0 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-[#0b5394]">Q${idx + 1}.</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700">${SECTIONS[q.sec].short}</span>
+              </div>
+              ${badge}
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-900">${q.q}</p>
+            <div class="grid sm:grid-cols-2 gap-1.5 text-xs sm:text-sm pt-1">
+              ${q.opts.map((opt, oIdx) => {
+                let cls = 'border-slate-200 bg-white text-slate-700';
+                if (oIdx === q.ans) cls = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+                else if (oIdx === sel && sel !== q.ans) cls = 'border-red-400 bg-red-50 text-red-900 font-semibold';
+                return `<div class="border rounded px-3 py-1.5 ${cls}">(${optLabels[oIdx]}) ${opt}</div>`;
+              }).join('')}
+            </div>
+            <div class="text-xs bg-amber-50 border border-amber-200 rounded px-3 py-2 text-amber-900">
+              <strong>Explanation:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('#review-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#review-filters .filter-btn').forEach(b => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0b5394] text-white';
+        renderReviewList(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('btn-retake').addEventListener('click', initExam);
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initExam);
+  </script>
+</body>
+</html>
