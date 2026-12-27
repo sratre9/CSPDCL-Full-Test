@@ -89,6 +89,20 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+   /* Mobile Responsive Fix */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  button {
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+  }
+}
+ 
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden text-slate-800">
@@ -123,7 +137,7 @@
           <div class="leading-tight">
             <div class="text-[11px] font-bold tracking-wide"><span id="studentNameDisplay">Candidate</span>
             </div>
-            <div class="text-[9px] text-sky-200">Roll: CG202710042</div>
+            <div class="text-[9px] text-sky-200">Roll: SBR202710042</div>
           </div>
         </div>
 
